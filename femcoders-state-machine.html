@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FemCoders — Profile Wizard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+ <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    <span>FemCoders Club</span>
+  </div>
+  <h1>Configura tu Perfil Profesional</h1>
+  <p>Demostración de <strong style="color:var(--primary2)">State Machine</strong> · Closures, Scope y Context</p>
+</header>
+
+<div class="layout">
+
+  <!-- ─── WIZARD ─────────────────────── -->
+  <div class="wizard">
+
+    <!-- Progress -->
+    <div class="progress-header">
+      <div class="steps-row" id="stepsRow"></div>
+      <div class="steps-labels" id="stepsLabels"></div>
+    </div>
+
+    <!-- Steps -->
+    <div class="step-content">
+
+      <!-- STEP 1: Datos básicos -->
+      <div class="step-panel" id="panel-1">
+        <div class="concept-tag">Scope — cada paso tiene su propio ámbito</div>
+        <h2 class="step-title">Datos Básicos</h2>
+        <p class="step-desc">Cuéntanos quién eres y cuál es tu rol en el mundo tech.</p>
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" id="f-name" placeholder="ej. Laura García" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Rol actual</label>
+            <select id="f-role">
+              <option value="">Selecciona…</option>
+              <option>Frontend Developer</option>
+              <option>Backend Developer</option>
+              <option>Full Stack Developer</option>
+              <option>UX/UI Designer</option>
+              <option>Data Scientist</option>
+              <option>DevOps Engineer</option>
+              <option>Tech Lead</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Años de experiencia</label>
+            <select id="f-years">
+              <option value="">Selecciona…</option>
+              <option>0–1 años (Junior)</option>
+              <option>1–3 años (Mid)</option>
+              <option>3–6 años (Senior)</option>
+              <option>6+ años (Staff/Lead)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Stack tecnológico -->
+      <div class="step-panel" id="panel-2">
+        <div class="concept-tag">Closures — el estado recuerda tus selecciones</div>
+        <h2 class="step-title">Stack Tecnológico</h2>
+        <p class="step-desc">Selecciona las tecnologías con las que trabajas. El closure preserva tu selección al navegar.</p>
+        <div class="form-group">
+          <label>Lenguajes</label>
+          <div class="chip-grid" id="chips-lang">
+            <div class="chip" data-group="lang">JavaScript</div>
+            <div class="chip" data-group="lang">TypeScript</div>
+            <div class="chip" data-group="lang">Python</div>
+            <div class="chip" data-group="lang">Java</div>
+            <div class="chip" data-group="lang">Kotlin</div>
+            <div class="chip" data-group="lang">Go</div>
+            <div class="chip" data-group="lang">Rust</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Frameworks & Librerías</label>
+          <div class="chip-grid" id="chips-fw">
+            <div class="chip" data-group="fw">React</div>
+            <div class="chip" data-group="fw">Vue</div>
+            <div class="chip" data-group="fw">Angular</div>
+            <div class="chip" data-group="fw">Spring Boot</div>
+            <div class="chip" data-group="fw">Node.js</div>
+            <div class="chip" data-group="fw">Django</div>
+            <div class="chip" data-group="fw">Next.js</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Nivel general <span class="range-val" id="level-val">Intermedio</span></label>
+          <div class="range-wrap">
+            <input type="range" id="f-level" min="1" max="4" value="2" />
+            <div class="range-labels">
+              <span>Junior</span><span>Mid</span><span>Senior</span><span>Staff</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Preferencias laborales -->
+      <div class="step-panel" id="panel-3">
+        <div class="concept-tag">this — la máquina referencia su propio estado</div>
+        <h2 class="step-title">Preferencias Laborales</h2>
+        <p class="step-desc">Define tu contexto ideal de trabajo. <code style="font-family:var(--font-mono);font-size:.8rem;color:var(--accent)">this.validate()</code> comprueba que la transición sea válida.</p>
+        <div class="form-group">
+          <label>Modalidad de trabajo</label>
+          <div class="toggle-group" id="tg-mode">
+            <button class="toggle-btn" data-val="Remoto">🌍 Remoto</button>
+            <button class="toggle-btn" data-val="Híbrido">🏙 Híbrido</button>
+            <button class="toggle-btn" data-val="Presencial">🏢 Presencial</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Sector preferido</label>
+          <div class="toggle-group" id="tg-sector">
+            <button class="toggle-btn" data-val="Startup">🚀 Startup</button>
+            <button class="toggle-btn" data-val="Corporación">🏦 Corporación</button>
+            <button class="toggle-btn" data-val="ONG/Social">💚 ONG/Social</button>
+            <button class="toggle-btn" data-val="Freelance">✨ Freelance</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Rango salarial bruto anual (k€) <span class="range-val" id="salary-val">40k€</span></label>
+          <input type="range" id="f-salary" min="20" max="100" value="40" step="5" />
+          <div class="range-labels"><span>20k</span><span>40k</span><span>60k</span><span>80k</span><span>100k+</span></div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Resumen -->
+      <div class="step-panel" id="panel-4">
+        <div class="concept-tag">bind — los handlers mantienen el contexto correcto</div>
+        <h2 class="step-title">Tu Perfil</h2>
+        <p class="step-desc">Resumen de tu configuración. El método <code style="font-family:var(--font-mono);font-size:.8rem;color:var(--accent)">.confirm.bind(machine)</code> garantiza que <code style="font-family:var(--font-mono);font-size:.8rem;color:var(--accent)">this</code> sea siempre la máquina correcta.</p>
+        <div class="summary-grid" id="summary-content"></div>
+        <div class="success-banner" id="success-banner" style="display:none">
+          <div class="check">🎉</div>
+          <p>¡Perfil guardado! Estado: <strong>COMPLETED</strong></p>
+        </div>
+      </div>
+
+    </div><!-- /step-content -->
+
+    <!-- Footer nav -->
+    <div class="nav-footer">
+      <button class="btn btn-ghost" id="btn-back" disabled>← Anterior</button>
+      <span class="step-counter">Paso <span id="cur-step">1</span> de <span>4</span></span>
+      <button class="btn btn-primary" id="btn-next">Siguiente →</button>
+    </div>
+
+  </div><!-- /wizard -->
+
+  <!-- ─── DEBUG PANEL ───────────────── -->
+  <div class="debug-panel">
+    <div class="debug-header">
+      <div class="debug-dot"></div>
+      <span>State Machine</span>
+    </div>
+    <div class="debug-body">
+
+      <div class="debug-row">
+        <div class="debug-key">Estado actual</div>
+        <div class="debug-val"><span class="debug-badge badge-active" id="dbg-current">STEP_1</span></div>
+      </div>
+
+      <div class="debug-row">
+        <div class="debug-key">Historial</div>
+        <div class="debug-states" id="dbg-history"></div>
+      </div>
+
+      <div class="debug-row">
+        <div class="debug-key">Progreso guardado</div>
+        <div class="debug-val" id="dbg-saved">— sin datos —</div>
+      </div>
+
+      <div class="debug-row">
+        <div class="debug-key">Transición siguiente</div>
+        <div class="debug-val" id="dbg-next">
+          <span class="debug-badge badge-pending">STEP_2 · pendiente</span>
+        </div>
+      </div>
+
+      <div class="debug-row">
+        <div class="debug-key">Datos en closure</div>
+        <div class="debug-val" style="font-size:.72rem;line-height:1.6" id="dbg-data">{ }</div>
+      </div>
+
+      <div class="concept-note" id="concept-note">
+        <div class="cn-label">💡 Concepto activo</div>
+        <p id="cn-text">El <strong>scope</strong> léxico encierra los datos de este paso: solo este panel puede leer y escribir sus variables.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /layout -->
+
+<script src="main.js"></script>
+</body>
+</html>
