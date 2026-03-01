@@ -74,6 +74,7 @@
       font-size: clamp(1.6rem, 4vw, 2.4rem);
       background: linear-gradient(135deg, #d8b4fe, var(--accent2));
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.2;
     }
@@ -195,6 +196,7 @@
       margin-bottom: 4px;
       background: linear-gradient(135deg, var(--text), #c4b5fd);
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .step-desc {
@@ -264,6 +266,7 @@
       font-size: .82rem;
       cursor: pointer;
       transition: all .2s ease;
+      -webkit-user-select: none;
       user-select: none;
     }
     .chip:hover { border-color: var(--primary); color: var(--primary2); }
@@ -278,6 +281,7 @@
     .range-wrap { position: relative; margin-top: 4px; }
     input[type=range] {
       -webkit-appearance: none;
+      appearance: none;
       width: 100%;
       height: 4px;
       background: var(--border);
@@ -289,6 +293,7 @@
     }
     input[type=range]::-webkit-slider-thumb {
       -webkit-appearance: none;
+      appearance: none;
       width: 18px; height: 18px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--primary), var(--accent));
