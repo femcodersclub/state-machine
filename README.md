@@ -32,7 +32,17 @@ Los métodos de la máquina usan `this` para referenciar su propio estado intern
 ### 4. **Transiciones validadas**
 Antes de cambiar de estado, la máquina valida que los datos requeridos estén completos, mostrando cómo controlar el flujo de una aplicación.
 
-## 🛠️ Tecnologías
+## � Diagramas Conceptuales
+
+Para entender visualmente cómo funcionan los conceptos de scope, closure y context en este proyecto, consulta:
+
+**[📁 DIAGRAMS.md](./DIAGRAMS.md)** - Diagramas interactivos que muestran:
+- Arquitectura completa de la State Machine
+- Scopes concéntricos y su jerarquía
+- Cómo los closures capturan variables
+- Flujo de datos entre componentes
+
+## �🛠️ Tecnologías
 
 - **HTML5**: Estructura semántica y accesible
 - **CSS3**: Variables CSS, Grid, Flexbox, animaciones
