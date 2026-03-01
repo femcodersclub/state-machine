@@ -4,7 +4,7 @@
 
 ## 📖 Sobre este proyecto
 
-Este proyecto es material de apoyo para el artículo de **[FemCoders Club](https://femcodersclub.com)**: 
+Este proyecto es material de apoyo para el artículo de **[FemCoders Club](https://www.femcodersclub.com/recursos/js/closures-scope-context)**: 
 
 **"Closures, Scope y Context: Lo que realmente pasa en el motor de JavaScript"**
 
